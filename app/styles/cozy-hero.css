@@ -389,6 +389,7 @@ html:not([data-past-hero]) body:has(.cozy-hero) .navbar {
   border-radius: 9999px;
   background: #00387d;
   color: #ffffff;
+  text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1205,58 +1206,7 @@ html:not([data-past-hero]) body:has(.cozy-hero) .navbar {
   }
 }
 
-/* ─── Instagram reel preview ──────────────────────────────────────────────── */
-.reel-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(5 20 50 / 0.72);
-}
-
-.reel-modal__panel {
-  width: min(380px, 100%);
-  overflow: hidden;
-  border-radius: 1rem;
-  background: #ffffff;
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
-}
-
-.reel-modal__frame {
-  display: block;
-  width: 100%;
-  height: min(560px, 72vh);
-  border: 0;
-}
-
-.reel-modal__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 0.9rem;
-  font-size: 0.85rem;
-  color: #0d1f3c;
-}
-
-.reel-modal__bar a {
-  font-weight: 700;
-  color: #00387d;
-}
-
-.reel-modal__bar button {
-  padding: 0.35rem 0.9rem;
-  border: 0;
-  border-radius: 9999px;
-  background: #00387d;
-  color: #ffffff;
-  font: inherit;
-  cursor: pointer;
-}
-
-/* ─── Left card: animated GIF (still photo for reduced motion) ─────────────── */
+/* ─── Card clips: animated GIF (still photo for reduced motion) ────────────── */
 /* ".cozy-card__img-wrap img" sets display:block, so these need the same specificity. */
 .cozy-card__img-wrap .cozy-card__still {
   display: none;

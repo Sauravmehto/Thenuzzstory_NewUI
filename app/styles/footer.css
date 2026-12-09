@@ -188,6 +188,24 @@
     margin: 0 auto;
 }
 
+.footer-legal,
+.footer-legal__copy {
+    margin: 0.75rem auto 0;
+    max-width: 46rem;
+    color: #ffffff;
+    font-family: "Epilogue", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.footer-legal__copy {
+    margin-top: 0.35rem;
+    color: #d9efdb;
+    font-size: 0.8rem;
+}
+
 .footer-bottom-row {
     position: absolute;
     bottom: 0;

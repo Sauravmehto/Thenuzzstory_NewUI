@@ -35,3 +35,15 @@ export const STORE = {
   /** As shown on the Google listing; update by hand when it changes. */
   google: { rating: "5.0", reviews: 16 },
 } as const;
+
+/**
+ * Legal identity from the GST registration certificate (GST REG-06).
+ * The brand stays STORE.name; this is the registered company behind it.
+ */
+export const LEGAL = {
+  name: "NUZZVERSE PRIVATE LIMITED",
+  tradeName: "The Nuzz Story",
+  gstin: "07AALCN5141P1ZX",
+  registeredOffice:
+    "First Floor, S-11, AC I-3, Bhikaji Cama Place Flyover, Bhikaji Cama Place, New Delhi, Delhi 110066",
+} as const;

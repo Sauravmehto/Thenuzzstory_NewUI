@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import AnimatedPrice from "@/components/AnimatedPrice";
 import { useAccount } from "@/lib/account";
+import type { AccountGroomingSlot } from "@/lib/grooming/account-slots";
+import { STORE } from "@/lib/contact-places";
 import { findBreed, OTHER_BREED_ID, type Breed } from "@/lib/grooming/breeds";
 import { SELECT_EVENT, type SelectDetail } from "@/lib/grooming/events";
 import { formatSlot } from "@/lib/grooming/messages";
@@ -47,11 +49,26 @@ const STEP_OF: Record<BookingField, Step> = {
 
 const STEP_TITLES: Record<Step, string> = { 1: "Your pet", 2: "Service & estimate", 3: "Date & time", 4: "Your details" };
 
+const HELD_COPY: Record<AccountGroomingSlot["status"], { label: string; tone: string; text: string; when: string }> = {
+  pending_confirmation: {
+    label: "Pending confirmation",
+    tone: "pending",
+    text: "We've received your request. Our team will call you shortly to confirm the appointment. It isn't confirmed yet.",
+    when: "Requested time",
+  },
+  confirmed: {
+    label: "Confirmed",
+    tone: "confirmed",
+    text: "Your appointment is confirmed. See you at the store!",
+    when: "Appointment",
+  },
+};
+
 const newKey = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
 function coatFromBreed(b: Breed): string {
   if (!b.coat) return "";
-  return b.coat === "wire" || b.coat === "curly" ? "other" : b.coat;
+  return b.coat === "short" || b.coat === "medium" ? "short" : "long";
 }
 
 export default function BookingFlow({ pricing, maxDaysAhead }: { pricing: PricingConfig; maxDaysAhead: number }) {
@@ -91,6 +108,26 @@ export default function BookingFlow({ pricing, maxDaysAhead }: { pricing: Pricin
   const [serverEstimate, setServerEstimate] = useState<Estimate | null | undefined>(undefined);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState<Success | null>(null);
+  const [held, setHeld] = useState<AccountGroomingSlot | null>(null);
+
+  useEffect(() => {
+    if (accountStatus !== "signedIn") {
+      setHeld(null);
+      return;
+    }
+    let cancel = false;
+    fetch("/api/account/grooming", { credentials: "same-origin", cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { ok?: boolean; slots?: AccountGroomingSlot[] }) => {
+        if (!cancel) setHeld(data.ok && data.slots?.[0] ? data.slots[0] : null);
+      })
+      .catch(() => {
+        if (!cancel) setHeld(null);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [accountStatus, success]);
   const submitLock = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -452,6 +489,46 @@ export default function BookingFlow({ pricing, maxDaysAhead }: { pricing: Pricin
           );
         })}
       </ol>
+
+      {held && (
+        <div className="gr-status-card gr-status-card--held" role="status">
+          <p className="gr-eyebrow">Grooming request</p>
+          <h3 className="gr-title">
+            {held.petName}&apos;s <em>appointment</em>
+          </h3>
+          <p className={`gr-status gr-status--${HELD_COPY[held.status].tone}`}>{HELD_COPY[held.status].label}</p>
+          <p className="gr-status-card__text">{HELD_COPY[held.status].text}</p>
+          <dl className="gr-done__facts gr-done__facts--light">
+            <div>
+              <dt>Booking ID</dt>
+              <dd>
+                <code>{held.bookingId}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>{HELD_COPY[held.status].when}</dt>
+              <dd>{formatSlot({ date: held.date, start: held.start })}</dd>
+            </div>
+            <div>
+              <dt>Pet</dt>
+              <dd>
+                {held.petName} · {held.breedName}
+              </dd>
+            </div>
+            <div>
+              <dt>Service</dt>
+              <dd>{held.serviceName}</dd>
+            </div>
+            <div>
+              <dt>Estimate</dt>
+              <dd>{held.estimateText}</dd>
+            </div>
+          </dl>
+          <p className="gr-status-card__help">
+            Questions? Call <a href={STORE.phoneHref}>{STORE.phone}</a>.
+          </p>
+        </div>
+      )}
 
       <div className="gr-book__layout">
         <div className="gr-book__steps">

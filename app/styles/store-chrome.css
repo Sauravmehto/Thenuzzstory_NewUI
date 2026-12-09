@@ -402,15 +402,29 @@
 
 .site-footer__bottom {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.75rem;
   max-width: 1300px;
   margin: 2.5rem auto 0;
   padding-top: 1.25rem;
   border-top: 1px solid rgba(217, 239, 219, 0.15);
   font-size: 0.8rem;
   color: #a9c4ec; /* muted light blue on navy: 5.5:1 */
+}
+
+.site-footer__legal {
+  margin: 0;
+  max-width: 46rem;
+  color: #ffffff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 @media (min-width: 720px) {
@@ -828,6 +842,92 @@ a.shop-card__name:hover {
 .account-menu__signin:hover {
   background: var(--color-yellow-dark);
   transform: translateY(-1px);
+}
+
+.account-menu__slot-empty {
+  margin-left: auto;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.account-menu__grooming {
+  animation: account-slot-in var(--dur-base) var(--ease-out) both;
+}
+
+.account-menu__grooming .account-menu__icon {
+  animation: account-cal-pulse 900ms var(--ease-out) 1;
+}
+
+.account-menu__dropdown--slots {
+  width: 268px;
+}
+
+.account-menu__slot {
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px dashed #e7a3a0;
+  border-radius: 0.75rem;
+  background: #fff5f4;
+  color: #9b2c2c;
+  animation: account-slot-in var(--dur-base) var(--ease-out) both;
+}
+
+.account-menu__slot:hover {
+  background: #ffe8e6;
+}
+
+.account-menu__slot-badge {
+  flex-shrink: 0;
+  padding: 0.28rem 0.4rem;
+  border-radius: 0.4rem;
+  background: #c0392b;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  animation: account-cal-pulse 900ms var(--ease-out) 1;
+}
+
+.account-menu__slot-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.account-menu__slot-who {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.account-menu__slot-time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+@keyframes account-slot-in {
+  from { opacity: 0; translate: 10px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes account-cal-pulse {
+  0% { scale: 1; }
+  45% { scale: 1.22; }
+  100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-menu__slot,
+  .account-menu__slot-badge,
+  .account-menu__grooming,
+  .account-menu__grooming .account-menu__icon {
+    animation: none;
+  }
 }
 
 .account-menu__signout {

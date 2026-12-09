@@ -282,7 +282,7 @@ async function claimIdempotency(store: GroomingStore, key: string, fingerprint: 
 
 export async function createBooking(
   store: GroomingStore,
-  input: { request: BookingRequest; pricing: PricingConfig; availability: AvailabilityConfig; idempotencyKey?: string | null; now?: Date },
+  input: { request: BookingRequest; pricing: PricingConfig; availability: AvailabilityConfig; idempotencyKey?: string | null; now?: Date; userId?: string },
 ): Promise<CreateResult> {
   const { request, pricing, availability } = input;
   const now = input.now ?? new Date();
@@ -358,6 +358,7 @@ export async function createBooking(
   const at = now.toISOString();
   const booking: GroomingBooking = {
     bookingId,
+    ...(input.userId ? { userId: input.userId } : {}),
     statusTokenHash: hashToken(token),
     status: "pending_confirmation",
     rescheduled: false,

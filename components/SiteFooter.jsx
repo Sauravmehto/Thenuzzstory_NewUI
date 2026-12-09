@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { SOCIAL_ICONS } from "@/lib/data";
-import { STORE } from "@/lib/contact-places";
+import { LEGAL, STORE } from "@/lib/contact-places";
 import { IconArrowUpRight } from "@/components/icons";
 
 const SHOP_LINKS = [
@@ -97,8 +97,13 @@ export default function SiteFooter() {
       </div>
 
       <div className="site-footer__bottom">
-        <span>© {new Date().getFullYear()} The Nuzz Story. A demo pet store.</span>
-        <span>made with 🐾 for good dogs &amp; cats</span>
+        <p className="site-footer__legal">
+          {LEGAL.tradeName} is owned and operated by {LEGAL.name}. GSTIN {LEGAL.gstin}. Registered office: {LEGAL.registeredOffice}.
+        </p>
+        <div className="site-footer__meta">
+          <span>© {new Date().getFullYear()} {LEGAL.name}</span>
+          <span>made with 🐾 for good dogs &amp; cats</span>
+        </div>
       </div>
     </footer>
   );

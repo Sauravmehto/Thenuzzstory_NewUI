@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SOCIAL_ICONS, WIGGLE_CONFIG } from "@/lib/data";
-import { STORE } from "@/lib/contact-places";
+import { LEGAL, STORE } from "@/lib/contact-places";
 import { useIdleReady } from "@/lib/hooks/useIdleReady";
 
 function initWiggle(element, intensity) {
@@ -280,6 +280,10 @@ export default function Footer() {
             height={288}
           />
         </div>
+        <p className="footer-legal">
+          {LEGAL.tradeName} is owned and operated by {LEGAL.name}. GSTIN {LEGAL.gstin}. Registered office: {LEGAL.registeredOffice}.
+        </p>
+        <p className="footer-legal__copy">© {new Date().getFullYear()} {LEGAL.name}</p>
       </div>
     </div>
   );

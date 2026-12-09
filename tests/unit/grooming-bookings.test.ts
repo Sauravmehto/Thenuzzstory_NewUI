@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import seed from "@/data/grooming/pricing.seed.json";
+import { accountGroomingSlots } from "@/lib/grooming/account-slots";
 import { DEFAULT_AVAILABILITY } from "@/lib/grooming/availability";
 import { estimate } from "@/lib/grooming/pricing";
 import type { AvailabilityConfig, Estimate, PricingConfig } from "@/lib/grooming/types";
@@ -134,6 +135,39 @@ describe("creating a booking", () => {
     expect(await create(store, request({ slot: { date: "2026-11-24", start: "10:00" } }), { availability: availability({ closedDates: [{ date: "2026-11-24", reason: "Diwali" }] }) })).toMatchObject({ code: "slot_unavailable" });
     expect(await create(store, request({ slot: { date: "2026-11-22", start: "10:00" } }))).toMatchObject({ code: "slot_unavailable" });
     expect(await create(store, request({ customer: { name: "", phone: "1" } }))).toMatchObject({ code: "validation" });
+  });
+
+  it("lists a signed-in customer's upcoming slots and hides everyone else's", async () => {
+    const store = memoryGroomingStore(async () => undefined);
+    const book = (start: string, userId?: string, date = DAY) =>
+      createBooking(store, {
+        request: request({ slot: { date, start } }),
+        pricing: pricing(),
+        availability: availability(),
+        now: NOW,
+        userId,
+      });
+    const mine = [await book("10:00", "user-a"), await book("10:30", "user-a"), await book("11:00", "user-a"), await book("11:30", "user-a")];
+    const theirs = await book("12:00", "user-b");
+    const guest = await book("12:30");
+    const first = mine[0];
+    expect(mine.every((r) => r.ok) && theirs.ok && guest.ok).toBe(true);
+    if (!first?.ok || !theirs.ok || !guest.ok) return;
+
+    expect(first.booking.userId).toBe("user-a");
+    expect(guest.booking.userId).toBeUndefined();
+    expect(publicBooking(first.booking)).not.toHaveProperty("userId");
+
+    await applyAdminAction(store, first.booking.bookingId, { action: "cancel", reason: "Customer travelling" }, availability(), NOW);
+    const saved = await listBookings(store);
+
+    const mineSlots = accountGroomingSlots(saved, "user-a");
+    expect(mineSlots.map((s) => s.start)).toEqual(["10:30", "11:00", "11:30"]);
+    expect(mineSlots.every((s) => s.petName === "Bruno" && s.breedName === "Labrador Retriever" && s.serviceName === "Maintenance")).toBe(true);
+    expect(mineSlots[0]?.estimateText).toMatch(/final price confirmed with you/);
+    expect(accountGroomingSlots(saved, "user-b").map((s) => s.bookingId)).toEqual([theirs.booking.bookingId]);
+    expect(accountGroomingSlots(saved, "someone-else")).toEqual([]);
+    expect(accountGroomingSlots(saved, "user-a").some((s) => s.bookingId === guest.booking.bookingId)).toBe(false);
   });
 
   it("the same Idempotency-Key returns the same booking (double click)", async () => {

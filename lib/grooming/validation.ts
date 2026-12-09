@@ -51,13 +51,10 @@ export type BookingField =
 
 export type BookingErrors = Partial<Record<BookingField, string>>;
 
-export const COATS = ["short", "medium", "long", "double", "other"] as const;
+export const COATS = ["short", "long"] as const;
 export const COAT_LABEL: Record<(typeof COATS)[number], string> = {
   short: "Short",
-  medium: "Medium",
   long: "Long",
-  double: "Double coat",
-  other: "Other / not sure",
 };
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 254;

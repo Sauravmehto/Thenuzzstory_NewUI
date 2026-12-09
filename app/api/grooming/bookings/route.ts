@@ -19,7 +19,8 @@ export async function POST(req: NextRequest) {
   const blocked = requireSameOrigin(req);
   if (blocked) return blocked;
   if (!authAvailable()) return fail(503, "unavailable", "Sign-in is not available right now. Please try again later.");
-  if (!(await sessionUser(req))) return fail(401, "unauthorized", "Please sign in before booking a grooming slot.");
+  const user = await sessionUser(req);
+  if (!user) return fail(401, "unauthorized", "Please sign in before booking a grooming slot.");
 
   const body = await readJsonBody(req, 20_000);
   if (!isBookingRequestShape(body)) return fail(400, "invalid_request", "Something went wrong with the form. Please reload the page and try again.");
@@ -36,6 +37,7 @@ export async function POST(req: NextRequest) {
       pricing,
       availability,
       idempotencyKey: req.headers.get("idempotency-key"),
+      userId: user.id,
     });
     if (!result.ok) {
       const { status, ok: _ok, ...rest } = result;

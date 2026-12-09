@@ -4,7 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useWishlist } from "@/lib/wishlist";
 import { useCart } from "@/lib/cart";
 import { useAccount } from "@/lib/account";
-import { IconStar, IconCart, IconTruck, IconClose, IconUser } from "@/components/icons";
+import { IconStar, IconCart, IconTruck, IconClose, IconUser, IconCalendar } from "@/components/icons";
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-11-28" -> "28 Nov". */
+const slotWhen = (slot) => {
+  const day = Number(slot.date.slice(8, 10));
+  const month = MONTHS[Number(slot.date.slice(5, 7)) - 1] ?? "";
+  return `${day} ${month}`;
+};
 
 /** "Priya Sharma" -> "PS", "Priya" -> "P". */
 const initials = (name) =>
@@ -25,6 +34,24 @@ export default function AccountMenu() {
   const { openCart, count: cartCount } = useCart();
   const { status, profile, openPanel, signOut } = useAccount();
   const signedIn = status === "signedIn" && profile;
+  const [slots, setSlots] = useState(null);
+
+  useEffect(() => {
+    if (!open || !signedIn) return;
+    let cancel = false;
+    setSlots(null);
+    fetch("/api/account/grooming", { credentials: "same-origin", cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancel) setSlots(data?.ok && Array.isArray(data.slots) ? data.slots : []);
+      })
+      .catch(() => {
+        if (!cancel) setSlots([]);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [open, signedIn]);
 
   useEffect(() => {
     if (!open) return;
@@ -83,7 +110,7 @@ export default function AccountMenu() {
       </button>
 
       {open && (
-        <div className="account-menu__dropdown" role="menu" ref={menuRef} aria-label="Account">
+        <div className={`account-menu__dropdown${slots?.length ? " account-menu__dropdown--slots" : ""}`} role="menu" ref={menuRef} aria-label="Account">
           <div className="account-menu__head">
             <div>
               <span className="account-menu__hi">
@@ -108,6 +135,40 @@ export default function AccountMenu() {
             <IconTruck className="account-menu__icon" />
             Order history
           </button>
+
+          {signedIn && (
+            <>
+              <a
+                href="/grooming"
+                className={`account-menu__item${slots?.length ? " account-menu__grooming" : ""}`}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+              >
+                <IconCalendar className="account-menu__icon" />
+                Grooming
+                {slots?.length === 0 && <span className="account-menu__slot-empty">No upcoming slot</span>}
+              </a>
+              {slots?.map((slot, i) => (
+                <a
+                  key={slot.bookingId}
+                  href="/grooming"
+                  className="account-menu__item account-menu__slot"
+                  role="menuitem"
+                  aria-label={`Slot ${slot.petName}, ${slotWhen(slot)}, ${slot.start}`}
+                  style={{ animationDelay: `${i * 70}ms` }}
+                  onClick={() => setOpen(false)}
+                >
+                  <span className="account-menu__slot-badge">SLOT</span>
+                  <span className="account-menu__slot-copy">
+                    <span className="account-menu__slot-who">
+                      {slot.petName} · {slotWhen(slot)}
+                    </span>
+                    <span className="account-menu__slot-time">{slot.start}</span>
+                  </span>
+                </a>
+              ))}
+            </>
+          )}
 
           <div className="account-menu__divider" />
 

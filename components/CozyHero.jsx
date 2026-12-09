@@ -20,41 +20,50 @@ const ASSETS = {
   productCard: "/assets/pets/house1.avif",
   // Animated clip for the left card. Until the file exists the still above is shown instead.
   productGif: "/assets/pets/hero-card.gif",
-  videoCard: "/assets/pets/dog2.avif",
+  videoGif: "/assets/pets/reel-card.gif",
+  videoStill: "/assets/pets/reel-card.jpg",
   bottomLeft: REMOTE_ASSETS.heroBottomLeft,
   bottomCenter: REMOTE_ASSETS.heroBottomCenter,
   bottomRight: REMOTE_ASSETS.heroBottomRight,
 };
 
-/** The left card's picture: an animated GIF, with the still photo for reduced motion or a missing file. */
-function CardClip({ alt, priority = false, loading }) {
+/** An animated GIF, with a still photo for reduced motion or a missing file. */
+function CardClip({
+  alt,
+  priority = false,
+  loading,
+  gif = ASSETS.productGif,
+  still = ASSETS.productCard,
+  width = 900,
+  height = 1350,
+}) {
   const gifRef = useRef(null);
   const useStill = () => {
     const img = gifRef.current;
-    if (img && !img.src.endsWith(ASSETS.productCard)) img.src = ASSETS.productCard;
+    if (img && !img.src.endsWith(still)) img.src = still;
   };
 
   // The browser may have failed to load the GIF before React attached onError.
   useEffect(() => {
     const img = gifRef.current;
     if (img?.complete && img.naturalWidth === 0) useStill();
-  }, []);
+  }, [gif, still]);
 
   return (
     <>
       <img
         ref={gifRef}
-        src={ASSETS.productGif}
+        src={gif}
         className="cozy-card__gif"
         alt={alt}
-        width={900}
-        height={1350}
+        width={width}
+        height={height}
         decoding="async"
         loading={priority ? undefined : loading}
         fetchPriority={priority ? "high" : undefined}
         onError={useStill}
       />
-      <img src={ASSETS.productCard} className="cozy-card__still" alt="" aria-hidden="true" width={900} height={1350} decoding="async" />
+      <img src={still} className="cozy-card__still" alt="" aria-hidden="true" width={width} height={height} decoding="async" />
     </>
   );
 }
@@ -454,7 +463,7 @@ export default function CozyHero() {
 
         <div className="cozy-card cozy-card--video cozy-slide-in-right cozy-delay-700" data-tilt>
           <div className="cozy-card__img-wrap cozy-card__img-wrap--video">
-            <SmartImage src={ASSETS.videoCard} alt="Product review videos" width={834} height={1161} loading="eager" sizes="150px" />
+            <CardClip alt="Instagram product reel" gif={ASSETS.videoGif} still={ASSETS.videoStill} width={280} height={498} loading="eager" />
             <div className="cozy-card__video-overlay">
               <ReelPlayButton className="cozy-play-btn" style={POINTER_CURSOR}>
 <IconPlay />
@@ -533,7 +542,7 @@ export default function CozyHero() {
           </div>
           <div className="cozy-mcard cozy-card-in cozy-delay-100">
             <div className="cozy-card__img-wrap cozy-mcard__img--tall">
-              <SmartImage src={ASSETS.videoCard} alt="Product review videos" width={834} height={1161} fetchPriority="high" sizes="(max-width: 768px) 45vw, 150px" />
+              <CardClip alt="Instagram product reel" gif={ASSETS.videoGif} still={ASSETS.videoStill} width={280} height={498} priority />
               <div className="cozy-card__video-overlay">
                 <ReelPlayButton className="cozy-play-btn" style={POINTER_CURSOR}>
 <IconPlay />

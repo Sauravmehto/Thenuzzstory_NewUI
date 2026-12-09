@@ -154,6 +154,8 @@ export interface BookingHistoryEntry {
 
 export interface GroomingBooking {
   bookingId: string;
+  /** Signed-in customer who booked. Missing on older bookings and on any saved before accounts were linked. */
+  userId?: string;
   /** sha256 of the random token in the customer's status link. */
   statusTokenHash: string;
   status: BookingStatus;
