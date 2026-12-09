@@ -526,8 +526,8 @@ export default function CozyHero() {
 
         <div className="cozy-mobile__cards">
           <div className="cozy-mcard cozy-card-in">
-            <div className="cozy-card__img-wrap cozy-mcard__img--square">
-              <CardClip alt="Cozy Dog House" priority />
+            <div className="cozy-card__img-wrap">
+              <CardClip alt="Cozy Dog Bed" loading="eager" />
               <a
                 href="/shop"
                 className="cozy-card__arrow-btn"
@@ -537,8 +537,8 @@ export default function CozyHero() {
                 <IconArrowUpRight />
               </a>
             </div>
-            <p className="cozy-card__name">Cozy Dog House</p>
-            <p className="cozy-card__price">$49.99</p>
+            <p className="cozy-card__name">Cozy Dog Bed</p>
+            <p className="cozy-card__price">Starting from Rs. 3200/- only</p>
           </div>
           <div className="cozy-mcard cozy-card-in cozy-delay-100">
             <div className="cozy-card__img-wrap cozy-mcard__img--tall">
