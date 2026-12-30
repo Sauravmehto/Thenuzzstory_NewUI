@@ -88,14 +88,18 @@ export default function WishlistDrawer() {
                     {item.name}
                   </Link>
                   <p className="shop-cart__line-price">
-                    {item.comingSoon ? "price coming soon" : formatPrice(item.priceCents)}
+                    {item.category === "comfy beds" && item.variants?.length > 1 && item.priceCents > 0
+                      ? item.variants.map((size) => `${size.label} ${formatPrice(size.priceCents)}`).join(" · ")
+                      : item.comingSoon
+                        ? "price coming soon"
+                        : formatPrice(item.priceCents)}
                   </p>
                   <button
                     className="wl-move-btn"
                     onClick={() => moveToCart(item.id)}
                     disabled={!purchasableId(item)}
                   >
-                    {item.comingSoon ? "coming soon" : <><IconPlus /> add to cart</>}
+                    {item.comingSoon && !(item.priceCents > 0) ? "coming soon" : <><IconPlus /> add to cart</>}
                   </button>
                 </div>
                 <button

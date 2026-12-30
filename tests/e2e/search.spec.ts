@@ -13,7 +13,7 @@ test("live search filters as you type and syncs the URL", async ({ page }) => {
   await expect(page).toHaveURL(/\?q=bed$/);
 
   await input.press("Escape");
-  await expect(page.getByText("18 products", { exact: true })).toBeVisible();
+  await expect(page.getByText("19 products", { exact: true })).toBeVisible();
 });
 
 test("reduced motion: product grid is visible without scroll animations", async ({ browser }) => {

@@ -3,7 +3,7 @@
  * Catalog maintenance (runs with plain Node 22.18+/24, no build step):
  *
  *   npm run catalog -- status
- *   npm run catalog -- init                      one-time: create data/catalog.json, demo products archived
+ *   npm run catalog -- init                      one-time: create an empty data/catalog.json
  *   npm run catalog -- import                    preview the manifest import (writes nothing)
  *   npm run catalog -- import --apply            save every new product as a DRAFT
  *   npm run catalog -- import --apply --only a,b save only these ids
@@ -21,15 +21,12 @@ import { createFileAssetStore, createFileCatalogStore } from "../lib/catalog-cor
 import { applyImport, planImport, readManifest } from "../lib/catalog-core/importer.ts";
 import { applyPriceSheet, buildPriceTemplate, parseCsv, planPriceSheet } from "../lib/catalog-core/price-sheet.ts";
 import { readXlsxRows } from "../lib/catalog-core/xlsx.ts";
-import { CATALOG_SCHEMA_VERSION, showcaseProblems, toPublicCatalog, toPublicDetails, type CatalogFile, type CatalogProduct } from "../lib/catalog-core/schema.ts";
-import type { Product } from "../lib/types.ts";
+import { CATALOG_SCHEMA_VERSION, showcaseProblems, toPublicCatalog, toPublicDetails, type CatalogFile } from "../lib/catalog-core/schema.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG = path.join(ROOT, "data", "catalog.json");
 const PUBLIC = path.join(ROOT, "data", "catalog.public.json");
 const DETAILS = path.join(ROOT, "data", "catalog.details.json");
-const LEGACY = path.join(ROOT, "data", "legacy", "demo-products.json");
-
 const store = createFileCatalogStore({ root: ROOT });
 const assets = createFileAssetStore({ root: ROOT });
 const [command = "status", ...args] = process.argv.slice(2);
@@ -45,37 +42,9 @@ async function init() {
     process.exitCode = 1;
     return;
   }
-  const legacy = JSON.parse(await readFile(LEGACY, "utf8")) as Product[];
   const empty: CatalogFile = { schemaVersion: CATALOG_SCHEMA_VERSION, revision: 0, updatedAt: new Date().toISOString(), products: [] };
   await writeFile(CATALOG, JSON.stringify(empty, null, 2) + "\n", { flag: "wx" });
-
-  const now = new Date().toISOString();
-  const archived: CatalogProduct[] = legacy.map((p) => ({
-    id: p.id,
-    name: p.name,
-    status: "archived",
-    category: p.category,
-    subcategory: null,
-    brand: null,
-    description: "",
-    priceCents: p.priceCents,
-    compareAtCents: null,
-    stock: p.stock,
-    badge: p.badge ?? null,
-    featuredToday: false,
-    images: [{ src: p.img, alt: p.name, view: "front" }],
-    variants: [],
-    attributes: {},
-    label: null,
-    labelFacts: {},
-    reviewFlags: [],
-    source: { kind: "legacy-demo", ref: "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)" },
-    createdAt: now,
-    updatedAt: now,
-    publishedAt: null,
-  }));
-  const saved = await store.update(0, (draft) => { draft.products.push(...archived); });
-  console.log(`created data/catalog.json (revision ${saved.revision}) with ${archived.length} archived demo products`);
+  console.log("created empty data/catalog.json");
 }
 
 async function runImport() {

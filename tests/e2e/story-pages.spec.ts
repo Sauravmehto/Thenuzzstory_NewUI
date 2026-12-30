@@ -62,7 +62,7 @@ test.describe("about page", () => {
 
   test("the Biscuit test links approved products to the shop", async ({ page }) => {
     await page.goto("/about");
-    await page.getByRole("link", { name: /rope tug bundle/ }).click();
-    await expect(page).toHaveURL(/\/shop\/rope-tug-bundle$/);
+    await page.getByRole("link", { name: /The Nuzz Story Peanut Butter/ }).click();
+    await expect(page).toHaveURL(/\/shop\/peanut-butter$/);
   });
 });

@@ -11,7 +11,7 @@ import type { DemoState } from "./demo";
  * Only published products exist here: drafts and archived products are not in
  * data/catalog.public.json, so the cart, quote and checkout APIs treat them as
  * unknown and they can't be bought. "Coming soon" products are in the public
- * file (so the shop can show them) but are refused here, and have no price.
+ * file (so the shop can show them) but are refused here, even when a size price is listed.
  */
 export function getServerProduct(id: string, demo: DemoState): Product | undefined {
   const product = getProduct(id);

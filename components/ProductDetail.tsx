@@ -250,6 +250,8 @@ export default function ProductDetail({ product, preview }: ProductDetailProps) 
   // Every product page uses the premium layout; the pack selector only shows when there are packs.
   const premium = true;
   const hasPacks = packs.length > 0;
+  const sizeChoice = product.category === "comfy beds";
+  const pricedSoon = Boolean(product.comingSoon && hasPacks && packs.every((v) => v.priceCents > 0));
   const [packIndex, setPackIndex] = useState(() => Math.max(0, packs.findIndex((v) => v.stock > 0)));
   const pack = packs[Math.min(packIndex, packs.length - 1)];
   const sku = pack?.sku ?? product.id;
@@ -415,7 +417,7 @@ export default function ProductDetail({ product, preview }: ProductDetailProps) 
 
           <div className="product-price">
             <p className="product-info__price">
-              {product.comingSoon ? (
+              {product.comingSoon && !pricedSoon ? (
                 <span className="product-info__soon">price coming soon</span>
               ) : preview && unitCents === 0 ? (
                 <span className="product-info__no-price">no selling price yet</span>
@@ -439,26 +441,34 @@ export default function ProductDetail({ product, preview }: ProductDetailProps) 
             )}
           </div>
 
-          {hasPacks && !product.comingSoon && (
+          {hasPacks && (!product.comingSoon || pricedSoon) && (
             <fieldset className="product-packs">
-              <legend className="product-packs__title">select pack size</legend>
+              <legend className="product-packs__title">{sizeChoice ? "select size" : "select pack size"}</legend>
               <div className="product-packs__options">
                 {packs.map((v, i) => (
                   <label
                     key={v.sku}
-                    className={`product-pack ${i === packIndex ? "is-selected" : ""} ${v.stock === 0 ? "is-out" : ""}`}
+                    className={`product-pack ${i === packIndex ? "is-selected" : ""} ${!pricedSoon && v.stock === 0 ? "is-out" : ""}`}
                   >
                     <input
                       type="radio"
                       name={`pack-${product.id}`}
                       value={v.sku}
                       checked={i === packIndex}
-                      disabled={v.stock === 0}
+                      disabled={!pricedSoon && v.stock === 0}
                       onChange={() => choosePack(i)}
                       className="visually-hidden"
                     />
                     <span className="product-pack__label">{v.label}</span>
-                    <span className="product-pack__price">{v.stock === 0 ? "sold out" : formatPrice(v.priceCents)}</span>
+                    <span className="product-pack__price">
+                      {v.compareAtCents && v.compareAtCents > v.priceCents && (
+                        <s>
+                          <span className="visually-hidden">was </span>
+                          {formatPrice(v.compareAtCents)}{" "}
+                        </s>
+                      )}
+                      {!pricedSoon && v.stock === 0 ? "sold out" : formatPrice(v.priceCents)}
+                    </span>
                   </label>
                 ))}
               </div>
@@ -471,7 +481,7 @@ export default function ProductDetail({ product, preview }: ProductDetailProps) 
             <div className="product-info__buy">
               <button type="button" className="cozy-btn-orange product-add" disabled>
                 <span className="product-add__label">
-                  {product.comingSoon ? "coming soon · not available to order yet" : "draft · not for sale"}
+                  {product.comingSoon ? (pricedSoon ? "not available to order yet" : "coming soon · not available to order yet") : "draft · not for sale"}
                 </span>
               </button>
               {product.comingSoon && !preview && (
@@ -618,7 +628,11 @@ export default function ProductDetail({ product, preview }: ProductDetailProps) 
               </div>
               <p className="related-card__name">{item.name}</p>
               <p className="related-card__price">
-                {item.comingSoon ? "price coming soon" : `${item.variants && item.variants.length > 1 ? "from " : ""}${formatPrice(item.priceCents)}`}
+                {item.category === "comfy beds" && item.variants && item.variants.length > 1 && item.priceCents > 0
+                  ? item.variants.map((size) => `${size.label} ${formatPrice(size.priceCents)}`).join(" · ")
+                  : item.comingSoon
+                    ? "price coming soon"
+                    : `${item.variants && item.variants.length > 1 ? "from " : ""}${formatPrice(item.priceCents)}`}
               </p>
             </Link>
           ))}

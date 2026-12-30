@@ -1,6 +1,6 @@
 {
   "$comment": "GENERATED from data/catalog.json. Do not edit by hand: use the admin or `npm run catalog -- sync-public`.",
-  "revision": 64,
+  "revision": 76,
   "products": [
     {
       "id": "prey-anchovies",
@@ -912,10 +912,10 @@
     {
       "id": "carved-wooden-dog-bed",
       "name": "Carved Wooden Dog Bed",
-      "priceCents": 219900,
+      "priceCents": 2500000,
       "category": "comfy beds",
       "img": "/assets/products/carved-wooden-dog-bed/side.jpg",
-      "stock": 50,
+      "stock": 100,
       "images": [
         {
           "src": "/assets/products/carved-wooden-dog-bed/side.jpg",
@@ -934,7 +934,20 @@
         }
       ],
       "createdAt": "2026-10-10T11:11:31.593Z",
-      "compareAtCents": 249900
+      "variants": [
+        {
+          "sku": "carved-wooden-dog-bed--small",
+          "label": "Small",
+          "priceCents": 2500000,
+          "stock": 50
+        },
+        {
+          "sku": "carved-wooden-dog-bed--large",
+          "label": "Large",
+          "priceCents": 3000000,
+          "stock": 50
+        }
+      ]
     },
     {
       "id": "dog-tee-blue-mischief",
@@ -1107,6 +1120,383 @@
       "createdAt": "2026-10-10T11:11:31.593Z",
       "subcategory": "needs review",
       "compareAtCents": 99900
+    },
+    {
+      "id": "blue-orange-pet-bed",
+      "name": "Blue and Orange Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/blue-orange-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/blue-orange-pet-bed/front.jpg",
+          "alt": "Blue and orange Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/lifestyle.jpg",
+          "alt": "Blue and orange pet bed in a simple design lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/crafted.jpg",
+          "alt": "Crafted for comfort features of the blue and orange pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/design.jpg",
+          "alt": "Simple timeless design details of the blue and orange pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/sizes.jpg",
+          "alt": "Size chart for the blue and orange pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/why.jpg",
+          "alt": "Puppy resting in the blue and orange pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/why-alt.jpg",
+          "alt": "Alternate lifestyle photo of the blue and orange pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/crafted-alt.jpg",
+          "alt": "Alternate crafted lifestyle photo of the blue and orange pet bed",
+          "view": "lifestyle"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "blue-orange-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "blue-orange-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "blue-orange-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
+    },
+    {
+      "id": "pink-geometric-pet-bed",
+      "name": "Pink Geometric Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/pink-geometric-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/front.jpg",
+          "alt": "Pink geometric Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/lifestyle.jpg",
+          "alt": "Pink geometric pet bed lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/pattern.jpg",
+          "alt": "Modern geometric pattern on the pink pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/crafted.jpg",
+          "alt": "Crafted lifestyle photo of the pink pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/sizes.jpg",
+          "alt": "Size chart for the pink pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/why.jpg",
+          "alt": "Why your pet will love the pink pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/how-to.jpg",
+          "alt": "How to use the pink pet bed",
+          "view": "other"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "pink-geometric-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "pink-geometric-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "pink-geometric-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
+    },
+    {
+      "id": "blue-floral-pet-bed",
+      "name": "Blue Floral Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/blue-floral-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/blue-floral-pet-bed/front.jpg",
+          "alt": "Blue floral Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/lifestyle.jpg",
+          "alt": "Peaceful lifestyle photo of the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/print.jpg",
+          "alt": "Floral print design of the blue floral pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/crafted.jpg",
+          "alt": "Crafted lifestyle photo of the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/why.jpg",
+          "alt": "Why your pet will love the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/how-to.jpg",
+          "alt": "How to use the blue floral pet bed",
+          "view": "other"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "blue-floral-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "blue-floral-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "blue-floral-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
+    },
+    {
+      "id": "navy-velvet-pet-bed",
+      "name": "Navy Velvet Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/navy-velvet-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/front.jpg",
+          "alt": "Navy velvet Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/lifestyle.jpg",
+          "alt": "Navy velvet pet bed comfort lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/velvet.jpg",
+          "alt": "Smooth velvet finish of the navy pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/how-to.jpg",
+          "alt": "How to use the navy velvet pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/sizes.jpg",
+          "alt": "Size chart image supplied with the navy velvet bed folder",
+          "view": "other"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "navy-velvet-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "navy-velvet-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "navy-velvet-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
+    },
+    {
+      "id": "teal-printed-pet-bed",
+      "name": "Teal Printed Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/teal-printed-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/teal-printed-pet-bed/front.jpg",
+          "alt": "Teal printed Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/lifestyle.jpg",
+          "alt": "Crafted lifestyle photo of the teal pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/print.jpg",
+          "alt": "Playful printed design of the teal pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/why.jpg",
+          "alt": "Why your pet will love the teal pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/how-to.jpg",
+          "alt": "How to use the teal pet bed",
+          "view": "other"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "teal-printed-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "teal-printed-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "teal-printed-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
+    },
+    {
+      "id": "farm-shades-pet-bed",
+      "name": "Farm Shades Pet Bed",
+      "priceCents": 280000,
+      "category": "comfy beds",
+      "img": "/assets/products/farm-shades-pet-bed/front.jpg",
+      "stock": 150,
+      "images": [
+        {
+          "src": "/assets/products/farm-shades-pet-bed/front.jpg",
+          "alt": "Farm shades Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/lifestyle.jpg",
+          "alt": "Soft comfort lifestyle photo of the farm shades pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/print.jpg",
+          "alt": "Farm inspired character design of the farm shades pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/crafted.jpg",
+          "alt": "Crafted for comfort details of the farm shades pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/why.jpg",
+          "alt": "Why your pet will love the farm shades pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/how-to.jpg",
+          "alt": "How to use the farm shades pet bed",
+          "view": "other"
+        }
+      ],
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "variants": [
+        {
+          "sku": "farm-shades-pet-bed--small",
+          "label": "Small",
+          "priceCents": 280000,
+          "stock": 50
+        },
+        {
+          "sku": "farm-shades-pet-bed--medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "stock": 50
+        },
+        {
+          "sku": "farm-shades-pet-bed--large",
+          "label": "Large",
+          "priceCents": 450000,
+          "stock": 50
+        }
+      ],
+      "brand": "Petlogix"
     }
   ]
 }

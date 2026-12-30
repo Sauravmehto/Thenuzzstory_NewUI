@@ -361,6 +361,41 @@ html:not([data-past-hero]) body:has(.cozy-hero) .navbar {
   font-size: clamp(12px, 1.05vw, 16px);
 }
 
+.cozy-bed-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cozy-bed-slider {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f7f4f0;
+}
+
+.cozy-bed-slider__track {
+  display: flex;
+  height: 100%;
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+.cozy-bed-slider__slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.cozy-card__img-wrap .cozy-bed-slider img {
+  object-fit: contain;
+  background: #f7f4f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cozy-bed-slider__track {
+    transition: none;
+  }
+}
+
 .cozy-card__video-overlay {
   position: absolute;
   left: 0;

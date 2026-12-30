@@ -1,6 +1,6 @@
 {
   "$comment": "GENERATED from data/catalog.json. Do not edit by hand: use the admin or `npm run catalog -- sync-public`.",
-  "revision": 64,
+  "revision": 76,
   "details": {
     "prey-anchovies": {
       "description": "Elevate your dog's daily ritual with the power of Anchovies. Bursting with essential fatty acids, these treats are a masterclass in skin and coat health. Beyond the shine, they provide the structural support needed for supple joints, keeping your companion active, agile, and ready for every adventure.",
@@ -1237,7 +1237,10 @@
       }
     },
     "carved-wooden-dog-bed": {
-      "description": "A carved wooden pet bed with a pink cushion, floral carving along the sides and turned wooden legs."
+      "description": "A carved wooden pet bed with a pink cushion, floral carving along the sides and turned wooden legs.",
+      "attributes": {
+        "Sizes": "Small; Large"
+      }
     },
     "dog-tee-blue-mischief": {
       "description": "A blue t-shirt for dogs with \"the nuzz story\" script on the front and a \"MISCHIEF chaos mode\" print on the back."
@@ -1265,6 +1268,51 @@
     },
     "human-tee-white-arch": {
       "description": "A white t-shirt with an arch and leaf line-art print on the back."
+    },
+    "blue-orange-pet-bed": {
+      "description": "A blue Petlogix pet bed with an orange cushion and raised sides. Soft-touch fabric, cushioned inner filling and sturdy stitching. Plush sleeping area, structured shape and a well-padded surface, made for regular home use. Sizes on the chart: Small 24 x 19 x 8 in, Medium 30 x 26 x 8 in, Large 40 x 30 x 9 in.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Blue and orange",
+        "Sizes": "Small 24 x 19 x 8 in; Medium 30 x 26 x 8 in; Large 40 x 30 x 9 in"
+      }
+    },
+    "pink-geometric-pet-bed": {
+      "description": "A pink Petlogix pet bed with a modern geometric print on the cushion and inner walls. Contemporary look, soft padded sleeping area and a clean structured shape, suitable for daily indoor rest. Place the bed on a flat, dry surface and keep it clean and dry. Sizes on the chart: Small 24 x 19 x 8 in, Medium 30 x 26 x 8 in, Large 40 x 30 x 9 in.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Pink",
+        "Sizes": "Small 24 x 19 x 8 in; Medium 30 x 26 x 8 in; Large 40 x 30 x 9 in"
+      }
+    },
+    "blue-floral-pet-bed": {
+      "description": "A navy Petlogix pet bed with a blue floral print on the cushion and inner walls. Calm, home-friendly appearance, soft padded sleeping area and a comfortable resting shape, suitable for daily indoor rest.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Navy with blue floral print"
+      }
+    },
+    "navy-velvet-pet-bed": {
+      "description": "A navy Petlogix pet bed with a smooth velvet-finish exterior and red piping. Plush sleeping area, structured shape and a well-padded surface, made for regular home use. Place the bed on a flat, dry surface and keep it clean and dry.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Navy",
+        "Finish": "Smooth velvet finish exterior"
+      }
+    },
+    "teal-printed-pet-bed": {
+      "description": "A teal Petlogix pet bed with a playful printed cushion and inner walls. Calm, home-friendly appearance, soft padded sleeping area and a comfortable resting shape, suitable for daily indoor rest.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Teal"
+      }
+    },
+    "farm-shades-pet-bed": {
+      "description": "A green Petlogix pet bed with a farm-inspired character print on the cushion and inner walls. Plush sleeping area, padded sides for a snug feel, and lightweight for easy placement. Made for everyday indoor use.",
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Green with farm character print"
+      }
     }
   }
 }

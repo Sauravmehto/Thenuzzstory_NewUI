@@ -17,7 +17,7 @@ test("older ?category= links (e.g. the footer) still filter", async ({ page }) =
   await expect(page.getByText("4 products", { exact: true })).toBeVisible();
   // Shown as a removable pill, since that category has no pill of its own.
   await page.getByRole("button", { name: "toys & play: remove filter" }).click();
-  await expect(page.getByText("18 products", { exact: true })).toBeVisible();
+  await expect(page.getByText("19 products", { exact: true })).toBeVisible();
 
   await page.goto("/shop?category=comfy%20beds");
   await expect(page.getByRole("button", { name: "bed", exact: true })).toHaveAttribute("aria-pressed", "true");

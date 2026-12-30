@@ -10,8 +10,4 @@ export const REMOTE_ASSETS = {
   heroBottomCenter: "/assets/hero/dog-center-blue.avif",
   heroBottomRight: "/assets/hero/dog-right-blue.avif",
   aboutHero: "/assets/about/happy-dogs.avif",
-  superfoodKibble: "/assets/products/superfood-kibble.avif",
-  dentalChewPack: "/assets/products/dental-chew-pack.avif",
-  adventureHarness: "/assets/products/adventure-harness.avif",
-  pawBalmDuo: "/assets/products/paw-balm-duo.avif",
 } as const;

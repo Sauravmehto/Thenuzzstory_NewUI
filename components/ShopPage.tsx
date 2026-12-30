@@ -193,6 +193,8 @@ export default function ShopPage({ products = PRODUCTS, preview }: ShopPageProps
   }, [products, searchParams, query, sort]);
 
   const qtyInCart = (id: string) => items.find((line) => line.id === id)?.qty ?? 0;
+  // Bed cards wait for a size choice, then add that exact variant.
+  const [pickedSize, setPickedSize] = useState<Record<string, string>>({});
 
   // Card → product: the photo morphs into the product page's photo.
   const openProduct = (e: MouseEvent<HTMLAnchorElement>, id: string) => {
@@ -389,12 +391,21 @@ export default function ShopPage({ products = PRODUCTS, preview }: ShopPageProps
               product.compareAtCents && product.compareAtCents > product.priceCents
                 ? Math.round((1 - product.priceCents / product.compareAtCents) * 100)
                 : 0;
+            const bedSizes =
+              product.category === "comfy beds" && product.variants && product.variants.length > 0 && product.priceCents > 0
+                ? product.variants
+                : null;
+            const selectedSize = bedSizes?.find((size) => size.sku === pickedSize[product.id]);
+            const selectedInCart = selectedSize ? qtyInCart(selectedSize.sku) : 0;
+            const canAddSize = Boolean(
+              selectedSize && !product.comingSoon && selectedSize.stock > 0 && selectedInCart < selectedSize.stock,
+            );
             const isDraft = drafts.has(product.id);
             const href = hrefFor(product.id);
             return (
               <article
                 key={product.id}
-                className="shop-card"
+                className={`shop-card${bedSizes ? " shop-card--sizes" : ""}`}
                 data-reveal
                 style={{ "--accent": CATEGORY_ACCENT[product.category] } as CSSProperties}
               >
@@ -436,36 +447,83 @@ export default function ShopPage({ products = PRODUCTS, preview }: ShopPageProps
                     <IconStar fill={saved ? "currentColor" : "none"} />
                   </button>
                 )}
-                <div className="shop-card__info">
+                <div className={`shop-card__info${bedSizes ? " shop-card__info--sizes" : ""}`}>
                   <div>
                     <Link href={href} className="shop-card__name" onClick={(e) => openProduct(e, product.id)}>
                       {highlight(product.name, query)}
                     </Link>
                     <p className="shop-card__category">{product.subcategory ?? product.category}</p>
                   </div>
-                  <p className="shop-card__price">
-                    {product.comingSoon ? (
-                      <span className="shop-card__soon">price coming soon</span>
-                    ) : isDraft && product.priceCents === 0 ? (
-                      <span className="shop-card__no-price">no price yet</span>
-                    ) : (
-                      <>
-                        {product.compareAtCents && (
-                          <s className="shop-card__was">
-                            <span className="visually-hidden">was </span>
-                            {formatPrice(product.compareAtCents)}
-                          </s>
-                        )}
-                        {product.variants && product.variants.length > 1 && <span className="shop-card__from">from </span>}
-                        {formatPrice(product.priceCents)}
-                        {discount > 0 && <span className="shop-card__off">{discount}% off</span>}
-                      </>
-                    )}
-                  </p>
+                  {bedSizes ? (
+                    <div
+                      className="shop-card__size-pick"
+                      role="radiogroup"
+                      aria-label={`${product.name} size`}
+                      style={{ "--size-count": bedSizes.length } as CSSProperties}
+                    >
+                      {bedSizes.map((size) => {
+                        const selected = selectedSize?.sku === size.sku;
+                        const tone = size.label.trim().toLowerCase();
+                        return (
+                          <div key={size.sku} className="shop-card__size-option">
+                            <button
+                              type="button"
+                              role="radio"
+                              aria-checked={selected}
+                              className={`shop-card__size-btn shop-card__size-btn--${tone}${selected ? " is-selected" : ""}`}
+                              onClick={() => setPickedSize((current) => ({ ...current, [product.id]: size.sku }))}
+                            >
+                              {size.label}
+                            </button>
+                            <span className={`shop-card__size-price${selected ? " is-selected" : ""}`}>
+                              {formatPrice(size.priceCents)}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="shop-card__price">
+                      {product.comingSoon ? (
+                        <span className="shop-card__soon">price coming soon</span>
+                      ) : isDraft && product.priceCents === 0 ? (
+                        <span className="shop-card__no-price">no price yet</span>
+                      ) : (
+                        <>
+                          {product.compareAtCents && (
+                            <s className="shop-card__was">
+                              <span className="visually-hidden">was </span>
+                              {formatPrice(product.compareAtCents)}
+                            </s>
+                          )}
+                          {product.variants && product.variants.length > 1 && <span className="shop-card__from">from </span>}
+                          {formatPrice(product.priceCents)}
+                          {discount > 0 && <span className="shop-card__off">{discount}% off</span>}
+                        </>
+                      )}
+                    </p>
+                  )}
                 </div>
                 {preview ? (
                   <button type="button" className="shop-card__add" disabled>
                     {isDraft ? "draft · not for sale" : "preview only"}
+                  </button>
+                ) : bedSizes ? (
+                  <button
+                    type="button"
+                    className="shop-card__add"
+                    disabled={!canAddSize}
+                    aria-label={
+                      selectedSize
+                        ? `Add ${product.name}, ${selectedSize.label}, to cart`
+                        : `Select a size to add ${product.name} to cart`
+                    }
+                    onClick={(e) => {
+                      if (!selectedSize || !canAddSize) return;
+                      handleAdd(selectedSize.sku, e.currentTarget);
+                    }}
+                  >
+                    <IconPlus className="shop-card__add-icon" /> Add to Cart
                   </button>
                 ) : product.comingSoon ? (
                   <button type="button" className="shop-card__add shop-card__add--soon" disabled>

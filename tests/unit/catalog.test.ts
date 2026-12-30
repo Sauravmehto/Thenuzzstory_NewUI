@@ -399,7 +399,7 @@ describe("price sheet (Excel / CSV)", () => {
 });
 
 describe("pack sizes in the shop", () => {
-  const withPacks = (status: CatalogProduct["status"]) =>
+  const withPacks = (status: CatalogProduct["status"], over: Partial<CatalogProduct> = {}) =>
     product({
       id: "p",
       status,
@@ -407,6 +407,7 @@ describe("pack sizes in the shop", () => {
         { id: "70g", label: "70 g", priceCents: 31000, compareAtCents: 34000, stock: 50 },
         { id: "300g", label: "300 g", priceCents: 104000, compareAtCents: 115000, stock: 0 },
       ],
+      ...over,
     });
 
   it("publishes each pack as its own SKU, from the cheapest price", () => {
@@ -418,8 +419,22 @@ describe("pack sizes in the shop", () => {
     ]);
   });
 
-  it("a coming-soon product exposes no pack prices", () => {
+  it("a coming-soon product shows pack prices and stays at zero stock", () => {
     const [p] = toPublicCatalog(file([withPacks("coming_soon")])).products;
+    expect(p).toMatchObject({ comingSoon: true, priceCents: 31000, stock: 0 });
+    expect(p!.variants).toEqual([
+      { sku: "p--70g", label: "70 g", priceCents: 31000, compareAtCents: 34000, stock: 0, grams: 70 },
+      { sku: "p--300g", label: "300 g", priceCents: 104000, compareAtCents: 115000, stock: 0, grams: 300 },
+    ]);
+  });
+
+  it("a coming-soon product with an unpriced pack still hides every pack price", () => {
+    const [p] = toPublicCatalog(file([withPacks("coming_soon", {
+      variants: [
+        { id: "70g", label: "70 g", priceCents: 31000, compareAtCents: null, stock: null },
+        { id: "300g", label: "300 g", priceCents: null, compareAtCents: null, stock: null },
+      ],
+    })])).products;
     expect(p).toMatchObject({ comingSoon: true, priceCents: 0, stock: 0 });
     expect(p!.variants).toBeUndefined();
   });

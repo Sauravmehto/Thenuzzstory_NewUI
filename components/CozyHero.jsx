@@ -17,9 +17,6 @@ import { useHeroPointer } from "@/lib/hooks/useHeroPointer";
 const ASSETS = {
   logo: REMOTE_ASSETS.logo,
   avatar: REMOTE_ASSETS.avatar,
-  productCard: "/assets/pets/house1.avif",
-  // Animated clip for the left card. Until the file exists the still above is shown instead.
-  productGif: "/assets/pets/hero-card.gif",
   videoGif: "/assets/pets/reel-card.gif",
   videoStill: "/assets/pets/reel-card.jpg",
   bottomLeft: REMOTE_ASSETS.heroBottomLeft,
@@ -27,15 +24,62 @@ const ASSETS = {
   bottomRight: REMOTE_ASSETS.heroBottomRight,
 };
 
+const BED_SHOP_HREF = "/shop?filter=bed";
+
+// Clean product photos from the three bed folders. Size charts and
+// marketing graphics with large printed text are left out of the small card.
+const BED_SLIDES = [
+  {
+    src: "/assets/products/carved-wooden-dog-bed/side.jpg",
+    alt: "Carved wooden pet bed with pink cushion, three-quarter view",
+    name: "Carved Wooden Dog Bed",
+    price: "From ₹25,000",
+    width: 1600,
+    height: 1600,
+  },
+  {
+    src: "/assets/products/carved-wooden-dog-bed/front.jpg",
+    alt: "Carved wooden pet bed with pink cushion, front view",
+    name: "Carved Wooden Dog Bed",
+    price: "From ₹25,000",
+    width: 1600,
+    height: 1600,
+  },
+  {
+    src: "/assets/products/carved-wooden-dog-bed/detail.jpg",
+    alt: "Close-up of the floral carving and turned leg of the wooden pet bed",
+    name: "Carved Wooden Dog Bed",
+    price: "From ₹25,000",
+    width: 1600,
+    height: 1600,
+  },
+  {
+    src: "/assets/products/blue-orange-pet-bed/front.jpg",
+    alt: "Blue and orange Petlogix pet bed, front view",
+    name: "Blue and Orange Pet Bed",
+    price: "From ₹2,800",
+    width: 1500,
+    height: 1500,
+  },
+  {
+    src: "/assets/products/blue-floral-pet-bed/front.jpg",
+    alt: "Blue floral Petlogix pet bed, front view",
+    name: "Blue Floral Pet Bed",
+    price: "From ₹2,800",
+    width: 1500,
+    height: 1500,
+  },
+];
+
 /** An animated GIF, with a still photo for reduced motion or a missing file. */
 function CardClip({
   alt,
   priority = false,
   loading,
-  gif = ASSETS.productGif,
-  still = ASSETS.productCard,
-  width = 900,
-  height = 1350,
+  gif = ASSETS.videoGif,
+  still = ASSETS.videoStill,
+  width = 280,
+  height = 498,
 }) {
   const gifRef = useRef(null);
   const useStill = () => {
@@ -262,6 +306,74 @@ function StatOverlay({ className = "" }) {
   );
 }
 
+function BedCardSlider({ sizes }) {
+  const [index, setIndex] = useState(0);
+  const pausedRef = useRef(false);
+  const slide = BED_SLIDES[index];
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return undefined;
+
+    const tick = () => {
+      if (pausedRef.current || document.hidden) return;
+      setIndex((current) => (current + 1) % BED_SLIDES.length);
+    };
+    const id = window.setInterval(tick, 3200);
+    const onMotion = () => {
+      if (motion.matches) setIndex(0);
+    };
+    motion.addEventListener("change", onMotion);
+    return () => {
+      window.clearInterval(id);
+      motion.removeEventListener("change", onMotion);
+    };
+  }, []);
+
+  return (
+    <a
+      href={BED_SHOP_HREF}
+      className="cozy-bed-card"
+      style={POINTER_CURSOR}
+      onPointerEnter={() => {
+        pausedRef.current = true;
+      }}
+      onPointerLeave={() => {
+        pausedRef.current = false;
+      }}
+    >
+      <span className="visually-hidden">Shop comfy beds</span>
+      <div className="cozy-card__img-wrap">
+        <div className="cozy-bed-slider">
+          <div
+            className="cozy-bed-slider__track"
+            style={{ transform: `translateX(-${index * 100}%)` }}
+          >
+            {BED_SLIDES.map((item, i) => (
+              <div className="cozy-bed-slider__slide" key={item.src}>
+                <SmartImage
+                  src={item.src}
+                  alt={i === index ? item.alt : ""}
+                  width={item.width}
+                  height={item.height}
+                  sizes={sizes}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+        <span className="cozy-card__arrow-btn" aria-hidden="true">
+          <IconArrowUpRight />
+        </span>
+      </div>
+      <p className="cozy-card__name">{slide.name}</p>
+      <p className="cozy-card__price">{slide.price}</p>
+    </a>
+  );
+}
+
 function RatingOverlay({ className = "" }) {
   return (
     <div className={`cozy-rating ${className}`}>
@@ -446,19 +558,7 @@ export default function CozyHero() {
         </div>
 
         <div className="cozy-card cozy-card--product cozy-slide-in-left cozy-delay-600" data-tilt>
-          <div className="cozy-card__img-wrap">
-            <CardClip alt="Cozy Dog House" loading="eager" />
-            <a
-              href="/shop"
-              className="cozy-card__arrow-btn"
-              aria-label="View product"
-              style={POINTER_CURSOR}
-            >
-              <IconArrowUpRight />
-            </a>
-          </div>
-          <p className="cozy-card__name">Cozy Dog Bed</p>
-          <p className="cozy-card__price">Starting from Rs. 3200/- only</p>
+          <BedCardSlider sizes="144px" />
         </div>
 
         <div className="cozy-card cozy-card--video cozy-slide-in-right cozy-delay-700" data-tilt>
@@ -526,19 +626,7 @@ export default function CozyHero() {
 
         <div className="cozy-mobile__cards">
           <div className="cozy-mcard cozy-card-in">
-            <div className="cozy-card__img-wrap">
-              <CardClip alt="Cozy Dog Bed" loading="eager" />
-              <a
-                href="/shop"
-                className="cozy-card__arrow-btn"
-                aria-label="View product"
-                style={POINTER_CURSOR}
-              >
-                <IconArrowUpRight />
-              </a>
-            </div>
-            <p className="cozy-card__name">Cozy Dog Bed</p>
-            <p className="cozy-card__price">Starting from Rs. 3200/- only</p>
+            <BedCardSlider sizes="(max-width: 1023px) 45vw, 144px" />
           </div>
           <div className="cozy-mcard cozy-card-in cozy-delay-100">
             <div className="cozy-card__img-wrap cozy-mcard__img--tall">

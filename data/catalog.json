@@ -1,602 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 64,
-  "updatedAt": "2026-10-12T12:12:52.930Z",
+  "revision": 76,
+  "updatedAt": "2026-12-30T11:49:54.150Z",
   "products": [
-    {
-      "id": "peanut-butter-bites",
-      "name": "peanut butter bites",
-      "status": "archived",
-      "category": "food & treats",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 999,
-      "compareAtCents": null,
-      "stock": 40,
-      "badge": "bestseller",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/cat3.avif",
-          "alt": "peanut butter bites",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "superfood-kibble",
-      "name": "superfood kibble",
-      "status": "archived",
-      "category": "food & treats",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 3499,
-      "compareAtCents": null,
-      "stock": 25,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/superfood-kibble.avif",
-          "alt": "superfood kibble",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "dental-chew-pack",
-      "name": "dental chew pack",
-      "status": "archived",
-      "category": "food & treats",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1299,
-      "compareAtCents": null,
-      "stock": 30,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/dental-chew-pack.avif",
-          "alt": "dental chew pack",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "ceramic-slow-bowl",
-      "name": "ceramic slow bowl",
-      "status": "archived",
-      "category": "food & treats",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1899,
-      "compareAtCents": null,
-      "stock": 16,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/ceramic-slow-bowl.jpg",
-          "alt": "ceramic slow bowl",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "rope-tug-bundle",
-      "name": "rope tug bundle",
-      "status": "archived",
-      "category": "toys & play",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1199,
-      "compareAtCents": null,
-      "stock": 18,
-      "badge": "bestseller",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/toy1.avif",
-          "alt": "rope tug bundle",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "squeaky-friends-set",
-      "name": "squeaky friends set",
-      "status": "archived",
-      "category": "toys & play",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 899,
-      "compareAtCents": null,
-      "stock": 22,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/toy2.avif",
-          "alt": "squeaky friends set",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "puzzle-feeder-pro",
-      "name": "puzzle feeder pro",
-      "status": "archived",
-      "category": "toys & play",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 2499,
-      "compareAtCents": null,
-      "stock": 3,
-      "badge": "only 3 left",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/toy3.avif",
-          "alt": "puzzle feeder pro",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "fetch-ball-trio",
-      "name": "fetch ball trio",
-      "status": "archived",
-      "category": "toys & play",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 999,
-      "compareAtCents": null,
-      "stock": 35,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/fetch-ball-trio.jpg",
-          "alt": "fetch ball trio",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "cozy-dog-house",
-      "name": "cozy dog house",
-      "status": "archived",
-      "category": "comfy beds",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 4999,
-      "compareAtCents": null,
-      "stock": 2,
-      "badge": "bestseller",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/house1.avif",
-          "alt": "cozy dog house",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "cloud-nine-bed",
-      "name": "cloud nine bed",
-      "status": "archived",
-      "category": "comfy beds",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 7999,
-      "compareAtCents": null,
-      "stock": 6,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/cloud-nine-bed.jpg",
-          "alt": "cloud nine bed",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "woven-basket-bed",
-      "name": "woven basket bed",
-      "status": "archived",
-      "category": "comfy beds",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 5999,
-      "compareAtCents": null,
-      "stock": 8,
-      "badge": "new",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/woven-basket-bed.jpg",
-          "alt": "woven basket bed",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "adventure-harness",
-      "name": "adventure harness",
-      "status": "archived",
-      "category": "walk & travel",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 2999,
-      "compareAtCents": null,
-      "stock": 12,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/adventure-harness.avif",
-          "alt": "adventure harness",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "everyday-leash",
-      "name": "everyday leash",
-      "status": "archived",
-      "category": "walk & travel",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1999,
-      "compareAtCents": null,
-      "stock": 20,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/everyday-leash.jpg",
-          "alt": "everyday leash",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "puddle-proof-raincoat",
-      "name": "puddle-proof raincoat",
-      "status": "archived",
-      "category": "walk & travel",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 3499,
-      "compareAtCents": null,
-      "stock": 10,
-      "badge": "new",
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/puddle-proof-raincoat.jpg",
-          "alt": "puddle-proof raincoat",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "snuggle-travel-blanket",
-      "name": "snuggle travel blanket",
-      "status": "archived",
-      "category": "walk & travel",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 2499,
-      "compareAtCents": null,
-      "stock": 14,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/snuggle-travel-blanket.jpg",
-          "alt": "snuggle travel blanket",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "gentle-grooming-kit",
-      "name": "gentle grooming kit",
-      "status": "archived",
-      "category": "grooming & care",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 2799,
-      "compareAtCents": null,
-      "stock": 9,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/pets/gromming.avif",
-          "alt": "gentle grooming kit",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "paw-balm-duo",
-      "name": "paw balm duo",
-      "status": "archived",
-      "category": "grooming & care",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1599,
-      "compareAtCents": null,
-      "stock": 15,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/paw-balm-duo.avif",
-          "alt": "paw balm duo",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
-    {
-      "id": "quick-dry-spa-towel",
-      "name": "quick-dry spa towel",
-      "status": "archived",
-      "category": "grooming & care",
-      "subcategory": null,
-      "brand": null,
-      "description": "",
-      "priceCents": 1499,
-      "compareAtCents": null,
-      "stock": 20,
-      "badge": null,
-      "featuredToday": false,
-      "images": [
-        {
-          "src": "/assets/products/quick-dry-spa-towel.jpg",
-          "alt": "quick-dry spa towel",
-          "view": "front"
-        }
-      ],
-      "attributes": {},
-      "label": null,
-      "labelFacts": {},
-      "reviewFlags": [],
-      "source": {
-        "kind": "legacy-demo",
-        "ref": "lib/catalog.ts before the catalog migration (data/legacy/demo-products.json)"
-      },
-      "createdAt": "2026-10-10T11:11:21.286Z",
-      "updatedAt": "2026-10-10T11:11:21.286Z",
-      "publishedAt": null,
-      "variants": []
-    },
     {
       "id": "prey-anchovies",
       "status": "active",
@@ -2962,9 +2368,9 @@
       "badge": null,
       "featuredToday": false,
       "description": "A carved wooden pet bed with a pink cushion, floral carving along the sides and turned wooden legs.",
-      "priceCents": 219900,
-      "compareAtCents": 249900,
-      "stock": 50,
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
       "images": [
         {
           "src": "/assets/products/carved-wooden-dog-bed/side.jpg",
@@ -2982,10 +2388,14 @@
           "view": "detail"
         }
       ],
-      "attributes": {},
+      "attributes": {
+        "Sizes": "Small; Large"
+      },
       "label": null,
       "reviewFlags": [],
-      "labelFacts": {},
+      "labelFacts": {
+        "mrp": "Small ₹25,000; Large ₹30,000"
+      },
       "source": {
         "kind": "manifest",
         "ref": "data/import/product-list.manifest.json v1",
@@ -2996,9 +2406,24 @@
         ]
       },
       "createdAt": "2026-10-10T11:11:31.593Z",
-      "updatedAt": "2026-10-12T12:11:55.187Z",
+      "updatedAt": "2026-12-30T11:25:00.000Z",
       "publishedAt": "2026-10-12T12:11:55.187Z",
-      "variants": []
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 2500000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 3000000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
     },
     {
       "id": "dog-tee-blue-mischief",
@@ -3335,6 +2760,567 @@
       "updatedAt": "2026-10-12T12:12:52.919Z",
       "publishedAt": "2026-10-12T12:12:52.919Z",
       "variants": []
+    },
+    {
+      "id": "blue-orange-pet-bed",
+      "status": "active",
+      "name": "Blue and Orange Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A blue Petlogix pet bed with an orange cushion and raised sides. Soft-touch fabric, cushioned inner filling and sturdy stitching. Plush sleeping area, structured shape and a well-padded surface, made for regular home use. Sizes on the chart: Small 24 x 19 x 8 in, Medium 30 x 26 x 8 in, Large 40 x 30 x 9 in.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/blue-orange-pet-bed/front.jpg",
+          "alt": "Blue and orange Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/lifestyle.jpg",
+          "alt": "Blue and orange pet bed in a simple design lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/crafted.jpg",
+          "alt": "Crafted for comfort features of the blue and orange pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/design.jpg",
+          "alt": "Simple timeless design details of the blue and orange pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/sizes.jpg",
+          "alt": "Size chart for the blue and orange pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/why.jpg",
+          "alt": "Puppy resting in the blue and orange pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/why-alt.jpg",
+          "alt": "Alternate lifestyle photo of the blue and orange pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-orange-pet-bed/crafted-alt.jpg",
+          "alt": "Alternate crafted lifestyle photo of the blue and orange pet bed",
+          "view": "lifestyle"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Blue and orange",
+        "Sizes": "Small 24 x 19 x 8 in; Medium 30 x 26 x 8 in; Large 40 x 30 x 9 in"
+      },
+      "label": null,
+      "reviewFlags": [],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-01-product-main.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-04-simple-design-lifestyle.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-03-crafted-feature.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-06-simple-design-feature.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-05-size-dimensions.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-02-why-your-pet-lifestyle.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-07-why-your-pet-lifestyle-alt.jpeg",
+          "source-assets/pet-beds/01_blue-orange-bed/blue-orange-bed-08-crafted-lifestyle-alt.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "pink-geometric-pet-bed",
+      "status": "active",
+      "name": "Pink Geometric Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A pink Petlogix pet bed with a modern geometric print on the cushion and inner walls. Contemporary look, soft padded sleeping area and a clean structured shape, suitable for daily indoor rest. Place the bed on a flat, dry surface and keep it clean and dry. Sizes on the chart: Small 24 x 19 x 8 in, Medium 30 x 26 x 8 in, Large 40 x 30 x 9 in.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/front.jpg",
+          "alt": "Pink geometric Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/lifestyle.jpg",
+          "alt": "Pink geometric pet bed lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/pattern.jpg",
+          "alt": "Modern geometric pattern on the pink pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/crafted.jpg",
+          "alt": "Crafted lifestyle photo of the pink pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/sizes.jpg",
+          "alt": "Size chart for the pink pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/why.jpg",
+          "alt": "Why your pet will love the pink pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/pink-geometric-pet-bed/how-to.jpg",
+          "alt": "How to use the pink pet bed",
+          "view": "other"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Pink",
+        "Sizes": "Small 24 x 19 x 8 in; Medium 30 x 26 x 8 in; Large 40 x 30 x 9 in"
+      },
+      "label": null,
+      "reviewFlags": [],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/02_pink-bed/pink-bed-07-product-main.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-05-modern-design-lifestyle.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-04-modern-feature.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-06-crafted-lifestyle.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-01-size-dimensions.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-02-why-your-pet-lifestyle.jpeg",
+          "source-assets/pet-beds/02_pink-bed/pink-bed-03-how-to-use.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "blue-floral-pet-bed",
+      "status": "active",
+      "name": "Blue Floral Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A navy Petlogix pet bed with a blue floral print on the cushion and inner walls. Calm, home-friendly appearance, soft padded sleeping area and a comfortable resting shape, suitable for daily indoor rest.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/blue-floral-pet-bed/front.jpg",
+          "alt": "Blue floral Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/lifestyle.jpg",
+          "alt": "Peaceful lifestyle photo of the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/print.jpg",
+          "alt": "Floral print design of the blue floral pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/crafted.jpg",
+          "alt": "Crafted lifestyle photo of the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/why.jpg",
+          "alt": "Why your pet will love the blue floral pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/blue-floral-pet-bed/how-to.jpg",
+          "alt": "How to use the blue floral pet bed",
+          "view": "other"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Navy with blue floral print"
+      },
+      "label": null,
+      "reviewFlags": [
+        "IMAGE_INDEX lists blue-floral-bed-01 to 05, but those files are not in the folder."
+      ],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-11-product-main.jpeg",
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-09-peaceful-moments-lifestyle.jpeg",
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-08-floral-print-feature.jpeg",
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-07-crafted-lifestyle-alt.jpeg",
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-10-why-your-pet-lifestyle-alt.jpeg",
+          "source-assets/pet-beds/03_blue-floral-bed/blue-floral-bed-06-how-to-use-alt.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "navy-velvet-pet-bed",
+      "status": "active",
+      "name": "Navy Velvet Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A navy Petlogix pet bed with a smooth velvet-finish exterior and red piping. Plush sleeping area, structured shape and a well-padded surface, made for regular home use. Place the bed on a flat, dry surface and keep it clean and dry.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/front.jpg",
+          "alt": "Navy velvet Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/lifestyle.jpg",
+          "alt": "Navy velvet pet bed comfort lifestyle photo",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/velvet.jpg",
+          "alt": "Smooth velvet finish of the navy pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/how-to.jpg",
+          "alt": "How to use the navy velvet pet bed",
+          "view": "other"
+        },
+        {
+          "src": "/assets/products/navy-velvet-pet-bed/sizes.jpg",
+          "alt": "Size chart image supplied with the navy velvet bed folder",
+          "view": "other"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Navy",
+        "Finish": "Smooth velvet finish exterior"
+      },
+      "label": null,
+      "reviewFlags": [
+        "The size-chart image in this folder shows the blue floral bed, so those dimensions were not copied onto this product."
+      ],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/04_navy-velvet-bed/navy-velvet-bed-05-product-main.jpeg",
+          "source-assets/pet-beds/04_navy-velvet-bed/navy-velvet-bed-01-comfort-lifestyle.jpeg",
+          "source-assets/pet-beds/04_navy-velvet-bed/navy-velvet-bed-03-smooth-velvet-feature.jpeg",
+          "source-assets/pet-beds/04_navy-velvet-bed/navy-velvet-bed-02-how-to-use.jpeg",
+          "source-assets/pet-beds/04_navy-velvet-bed/navy-velvet-bed-04-size-dimensions.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "teal-printed-pet-bed",
+      "status": "active",
+      "name": "Teal Printed Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A teal Petlogix pet bed with a playful printed cushion and inner walls. Calm, home-friendly appearance, soft padded sleeping area and a comfortable resting shape, suitable for daily indoor rest.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/teal-printed-pet-bed/front.jpg",
+          "alt": "Teal printed Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/lifestyle.jpg",
+          "alt": "Crafted lifestyle photo of the teal pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/print.jpg",
+          "alt": "Playful printed design of the teal pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/why.jpg",
+          "alt": "Why your pet will love the teal pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/teal-printed-pet-bed/how-to.jpg",
+          "alt": "How to use the teal pet bed",
+          "view": "other"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Teal"
+      },
+      "label": null,
+      "reviewFlags": [
+        "IMAGE_INDEX lists teal-bed-01-product-main.jpeg, but that file is not in the folder. The product photo used is teal-bed-05-product-alt.jpeg."
+      ],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/05_teal-bed/teal-bed-05-product-alt.jpeg",
+          "source-assets/pet-beds/05_teal-bed/teal-bed-03-crafted-lifestyle.jpeg",
+          "source-assets/pet-beds/05_teal-bed/teal-bed-04-playful-feature.jpeg",
+          "source-assets/pet-beds/05_teal-bed/teal-bed-06-why-your-pet-lifestyle.jpeg",
+          "source-assets/pet-beds/05_teal-bed/teal-bed-02-how-to-use.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
+    },
+    {
+      "id": "farm-shades-pet-bed",
+      "status": "active",
+      "name": "Farm Shades Pet Bed",
+      "category": "comfy beds",
+      "subcategory": null,
+      "brand": "Petlogix",
+      "badge": null,
+      "featuredToday": false,
+      "description": "A green Petlogix pet bed with a farm-inspired character print on the cushion and inner walls. Plush sleeping area, padded sides for a snug feel, and lightweight for easy placement. Made for everyday indoor use.",
+      "priceCents": null,
+      "compareAtCents": null,
+      "stock": null,
+      "images": [
+        {
+          "src": "/assets/products/farm-shades-pet-bed/front.jpg",
+          "alt": "Farm shades Petlogix pet bed, front view",
+          "view": "front"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/lifestyle.jpg",
+          "alt": "Soft comfort lifestyle photo of the farm shades pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/print.jpg",
+          "alt": "Farm inspired character design of the farm shades pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/crafted.jpg",
+          "alt": "Crafted for comfort details of the farm shades pet bed",
+          "view": "detail"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/why.jpg",
+          "alt": "Why your pet will love the farm shades pet bed",
+          "view": "lifestyle"
+        },
+        {
+          "src": "/assets/products/farm-shades-pet-bed/how-to.jpg",
+          "alt": "How to use the farm shades pet bed",
+          "view": "other"
+        }
+      ],
+      "attributes": {
+        "Brand": "Petlogix",
+        "Colour": "Green with farm character print"
+      },
+      "label": null,
+      "reviewFlags": [],
+      "labelFacts": {},
+      "source": {
+        "kind": "admin",
+        "ref": "source-assets/pet-beds",
+        "files": [
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-06-product-main.jpeg",
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-05-soft-comfort-lifestyle.jpeg",
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-04-farm-inspired-feature.jpeg",
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-03-crafted-for-comfort.jpeg",
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-02-why-your-pet-lifestyle.jpeg",
+          "source-assets/pet-beds/06_farm_shades_bed/farm-shades-bed-01-how-to-use.jpeg"
+        ]
+      },
+      "createdAt": "2026-12-30T11:03:03.148Z",
+      "updatedAt": "2026-12-30T11:27:27.614Z",
+      "publishedAt": "2026-12-30T11:27:27.614Z",
+      "variants": [
+        {
+          "id": "small",
+          "label": "Small",
+          "priceCents": 280000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "priceCents": 360000,
+          "compareAtCents": null,
+          "stock": 50
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "priceCents": 450000,
+          "compareAtCents": null,
+          "stock": 50
+        }
+      ]
     }
   ]
 }

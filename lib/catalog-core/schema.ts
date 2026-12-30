@@ -384,10 +384,10 @@ export function showcaseProblems(p: CatalogProduct): string[] {
 }
 
 /**
- * The shape the shop sees. Active products are for sale; coming-soon products
- * are shown with price 0, stock 0 and `comingSoon`, so nothing can buy them
- * (the server refuses them too, see lib/server/catalog.ts). Drafts and archived
- * products never leave the server.
+ * The shape the shop sees. Active products are for sale. Coming-soon products
+ * stay unbuyable (`comingSoon`, stock 0; the server refuses them too). When
+ * every size already has a price, those prices are shown; otherwise the price
+ * is 0. Drafts and archived products never leave the server.
  */
 export function toPublicProduct(p: CatalogProduct): Product | null {
   if (p.images.length === 0) return null;
@@ -399,9 +399,17 @@ export function toPublicProduct(p: CatalogProduct): Product | null {
   const comingSoon = p.status === "coming_soon";
   if (!forSale && !comingSoon) return null;
 
-  const variants: ProductVariant[] = forSale
+  // Coming soon can show size prices before stock is known. Stock stays 0 so
+  // the shop, cart and checkout still refuse the product.
+  const showSoonPrices = comingSoon && packs.length > 0 && packs.every((v) => v.priceCents !== null);
+  const variants: ProductVariant[] = forSale || showSoonPrices
     ? packs.map((v) => {
-        const out: ProductVariant = { sku: skuOf(p.id, v.id), label: v.label, priceCents: v.priceCents!, stock: v.stock! };
+        const out: ProductVariant = {
+          sku: skuOf(p.id, v.id),
+          label: v.label,
+          priceCents: v.priceCents!,
+          stock: forSale ? v.stock! : 0,
+        };
         if (v.compareAtCents !== null && v.compareAtCents > v.priceCents!) out.compareAtCents = v.compareAtCents;
         const grams = gramsFromLabel(v.label);
         if (grams) out.grams = grams;
@@ -413,7 +421,7 @@ export function toPublicProduct(p: CatalogProduct): Product | null {
   const out: Product = {
     id: p.id,
     name: p.name,
-    priceCents: !forSale ? 0 : cheapest ? cheapest.priceCents : p.priceCents!,
+    priceCents: forSale ? (cheapest ? cheapest.priceCents : p.priceCents!) : showSoonPrices && cheapest ? cheapest.priceCents : 0,
     category: p.category,
     img: p.images[0]!.src,
     stock: !forSale ? 0 : variants.length ? variants.reduce((sum, v) => sum + v.stock, 0) : p.stock!,

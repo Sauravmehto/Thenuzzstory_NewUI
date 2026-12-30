@@ -25,11 +25,11 @@ interface Verdict {
 // Every product meets Biscuit before it meets you. Most don't make it.
 const BISCUIT_VERDICTS: Verdict[] = [
   { item: "the cheap rope ball", result: "lasted 4 minutes", chew: 1, approved: false },
-  { item: "rope tug bundle", result: "3 weeks of daily tug, still going", chew: 5, approved: true, href: "/shop/rope-tug-bundle" },
+  { item: "PREY Anchovies", result: "3 weeks of daily crunch, still going", chew: 5, approved: true, href: "/shop/prey-anchovies" },
   { item: "“natural” beef jerky", result: "one sniff, walked away", chew: 0, approved: false },
-  { item: "peanut butter bites", result: "full tail-helicopter", chew: 5, approved: true, href: "/shop/peanut-butter-bites" },
+  { item: "The Nuzz Story Peanut Butter", result: "full tail-helicopter", chew: 5, approved: true, href: "/shop/peanut-butter" },
   { item: "memory foam bed v1", result: "stuffing everywhere by day 2", chew: 1, approved: false },
-  { item: "cloud nine bed", result: "won't get out of it", chew: 4, approved: true, href: "/shop/cloud-nine-bed" },
+  { item: "Blue Floral Pet Bed", result: "won't get out of it", chew: 4, approved: true, href: "/shop/blue-floral-pet-bed" },
 ];
 
 // Only link to products the shop actually sells right now (archived ones would 404).

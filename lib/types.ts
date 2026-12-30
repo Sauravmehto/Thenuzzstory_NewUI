@@ -79,7 +79,7 @@ export interface Product {
   createdAt?: string;
   /** Listed under the shop's "today" offers filter. */
   featuredToday?: boolean;
-  /** Shown in the shop without a price yet: can't be added to the cart or bought. */
+  /** Shown in the shop and can't be added to the cart or bought. Size prices may still be listed. */
   comingSoon?: boolean;
   /**
    * Pack sizes. When present, only the variants are sold: `priceCents` is the

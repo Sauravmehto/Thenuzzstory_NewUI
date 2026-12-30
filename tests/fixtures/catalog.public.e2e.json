@@ -151,6 +151,14 @@
       "category": "grooming & care",
       "img": "/assets/products/quick-dry-spa-towel.jpg",
       "stock": 20
+    },
+    {
+      "id": "peanut-butter",
+      "name": "The Nuzz Story Peanut Butter",
+      "priceCents": 34900,
+      "category": "food & treats",
+      "img": "/assets/products/peanut-butter/front.jpg",
+      "stock": 50
     }
   ]
 }

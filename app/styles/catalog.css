@@ -138,6 +138,118 @@
   color: var(--shop-muted, #5b6b85);
 }
 
+.shop-page .shop-card--sizes {
+  height: 100%;
+}
+
+.shop-page .shop-card__info--sizes {
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.shop-card__size-pick {
+  display: grid;
+  grid-template-columns: repeat(var(--size-count, 3), minmax(0, 1fr));
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.shop-card__size-option {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.shop-card__size-btn {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.35rem 0.2rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  color: var(--shop-ink, #0d1f3c);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.shop-card__size-btn--small {
+  background: #e5f6ea;
+}
+
+.shop-card__size-btn--medium {
+  background: #fde8e6;
+}
+
+.shop-card__size-btn--large {
+  background: #eef1f5;
+}
+
+.shop-card__size-btn.is-selected {
+  border-color: var(--shop-blue-deep, #00387d);
+  box-shadow: 0 0 0 2px rgb(0 56 125 / 0.12);
+}
+
+.shop-card__size-price {
+  color: var(--shop-muted, #5b6b85);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.shop-card__size-price.is-selected {
+  color: var(--shop-ink, #0d1f3c);
+}
+
+.shop-page .shop-card--sizes .shop-card__add {
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop-card__size-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -8px rgb(0 40 110 / 0.45);
+  }
+}
+
+@media (max-width: 599px) {
+  .shop-card__size-pick {
+    gap: 0.28rem;
+  }
+
+  .shop-card__size-btn {
+    min-height: 34px;
+    padding: 0.28rem 0.1rem;
+    font-size: 10px;
+  }
+
+  .shop-card__size-price {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-card__size-btn {
+    transition-property: background-color, border-color, box-shadow, color;
+  }
+
+  .shop-card__size-btn:hover {
+    transform: none;
+  }
+}
+
 .shop-card__off {
   display: inline-block;
   margin-left: 0.4em;
